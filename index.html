@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Start Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const scriptUrl = "https://script.google.com/macros/s/AKfycbzTGbqQO6tQGVEP2PpQgfcUH82RBy1B8OkQnhZSq6AcaHx1WuMqj1b5TdQBQ4aloKoIfw/exec";
+
+    let pid = null;
+    try {
+      pid = localStorage.getItem("study_pid");
+    } catch (e) {}
+
+    if (pid) {
+      window.location.replace(scriptUrl + "?pid=" + encodeURIComponent(pid));
+    } else {
+      window.location.replace(scriptUrl);
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting to the study…</p>
+</body>
+</html>
